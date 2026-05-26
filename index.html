@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceOps Academy | Practical Finance, Accounting & Compliance Education</title>
+    <meta name="description" content="Professional training platform teaching finance operations through real workflows, templates, and job-ready deliverables. Master tax, accounting, payroll, and audit skills.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========== CSS VARIABLES ========== */
+        :root {
+            --navy: #0F1A2C;
+            --navy-light: #1A2A42;
+            --slate: #5B6E8C;
+            --slate-light: #8A9BB5;
+            --accent: #2563EB;
+            --accent-hover: #1D4ED8;
+            --accent-light: #60A5FA;
+            --emerald: #059669;
+            --emerald-light: #10B981;
+            --white: #FFFFFF;
+            --off-white: #F8FAFC;
+            --light-grey: #F1F5F9;
+            --border: #E2E8F0;
+            --text: #1E293B;
+            --text-muted: #64748B;
+            --warning: #D97706;
+            --warning-bg: #FFFBEB;
+            
+            --radius: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            
+            --shadow-sm: 0 1px 3px rgba(15, 26, 44, 0.06);
+            --shadow: 0 4px 16px rgba(15, 26, 44, 0.08);
+            --shadow-lg: 0 12px 32px rgba(15, 26, 44, 0.12);
+            --shadow-xl: 0 20px 48px rgba(15, 26, 44, 0.15);
+            
+            --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s ease;
+            --max-width: 1200px;
+        }
+
+        /* ========== GLOBAL RESET ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ========== UTILITY CLASSES ========== */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: inline-block;
+            animation: slideInDown 0.6s ease;
+        }
+
+        .section-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            animation: slideInUp 0.6s ease;
+        }
+
+        .section-subheading {
+            font-size: 1.125rem;
+            color: var(--slate);
+            max-width: 650px;
+            line-height: 1.7;
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== HEADER / NAVIGATION ========== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom-color: var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--navy);
+            letter-spacing: -0.3px;
+            transition: var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            color: var(--accent);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: -0.5px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: scale(1.05) rotate(-3deg);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-link {
+            position: relative;
+            text-decoration: none;
+            color: var(--slate);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            transition: var(--transition-fast);
+            padding: 8px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--navy);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            color: var(--slate);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            padding: 8px 0;
+            transition: var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .dropdown-toggle:hover,
+        .dropdown-toggle.active {
+            color: var(--navy);
+        }
+
+        .dropdown-toggle svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown.open .dropdown-toggle svg {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 12px;
+            min-width: 320px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: var(--transition);
+            list-style: none;
+            z-index: 1001;
+        }
+
+        .dropdown.open .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-item {
+            border-radius: var(--radius);
+            transition: var(--transition-fast);
+            overflow: hidden;
+        }
+
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            color: var(--text);
+            font-size: 0.9375rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-fast);
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background: var(--off-white);
+        }
+
+        .dropdown-link.active-dropdown {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+            color: var(--accent);
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 100px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .badge-live {
+            background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+            color: var(--emerald);
+        }
+
+        .badge-soon {
+            background: var(--light-grey);
+            color: var(--slate-light);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            color: var(--navy);
+            transition: var(--transition-fast);
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            font-family: inherit;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--navy);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-white:hover {
+            background: var(--off-white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-outline-white {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-outline-white:hover {
+            border-color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-lg {
+            padding: 16px 32px;
+            font-size: 1rem;
+        }
+
+        .btn-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #243B5E 100%);
+            color: var(--white);
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .brand-tag {
+            display: inline-block;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent-light);
+            margin-bottom: 24px;
+            background: rgba(37, 99, 235, 0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--white) 0%, #E2E8F0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: #CBD5E1;
+            line-height: 1.7;
+            margin-bottom: 36px;
+            max-width: 540px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+            color: #94A3B8;
+        }
+
+        .hero-feature svg {
+            width: 18px;
+            height: 18px;
+            color: var(--emerald-light);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .workflow-graphic {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .workflow-node {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            animation: float 3s ease-in-out infinite;
+            transition: var(--transition);
+        }
+
+        .workflow-node:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .workflow-node.node-1 {
+            top: 5%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .workflow-node.node-2 {
+            top: 30%;
+            right: 15%;
+            animation-delay: 0.5s;
+        }
+
+        .workflow-node.node-3 {
+            top: 60%;
+            left: 5%;
+            animation-delay: 1s;
+        }
+
+        .workflow-node.node-4 {
+            bottom: 10%;
+            right: 20%;
+            animation-delay: 1.5s;
+        }
+
+        .node-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-light);
+            margin-bottom: 6px;
+        }
+
+        .node-value {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .workflow-connector {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.3) 0%, transparent 100%);
+            transform-origin: left center;
+        }
+
+        .connector-1 {
+            top: 20%;
+            left: 25%;
+            width: 120px;
+            transform: rotate(25deg);
+        }
+
+        .connector-2 {
+            top: 45%;
+            left: 20%;
+            width: 150px;
+            transform: rotate(-15deg);
+        }
+
+        .connector-3 {
+            bottom: 25%;
+            right: 30%;
+            width: 100px;
+            transform: rotate(35deg);
+        }
+
+        .pulse-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-light);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--accent-light), 0 0 40px rgba(96, 165, 250, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .dot-1 {
+            top: 25%;
+            left: 30%;
+        }
+
+        .dot-2 {
+            top: 50%;
+            right: 25%;
+            animation-delay: 0.7s;
+        }
+
+        .dot-3 {
+            bottom: 20%;
+            left: 35%;
+            animation-delay: 1.4s;
+        }
+
+        /* ========== TRAINING SECTION ========== */
+        .training-section {
+            background: linear-gradient(180deg, var(--white) 0%, var(--off-white) 100%);
+        }
+
+        .training-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin-top: 48px;
+        }
+
+        .training-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .training-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .training-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+
+        .training-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .training-card.featured {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 50%, #BFDBFE 100%);
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .training-card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .icon-tax {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            color: var(--accent);
+        }
+
+        .icon-accounting {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            color: var(--warning);
+        }
+
+        .icon-payroll {
+            background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+            color: var(--emerald);
+        }
+
+        .icon-audit {
+            background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);
+            color: #7C3AED;
+        }
+
+        .training-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy);
+        }
+
+        .training-card p {
+            font-size: 0.9375rem;
+            color: var(--slate);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--accent);
+            transition: var(--transition-fast);
+        }
+
+        .card-link svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .training-card:hover .card-link svg {
+            transform: translateX(4px);
+        }
+
+        /* ========== PROBLEM SECTION ========== */
+        .problem-section {
+            background: var(--white);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 48px;
+        }
+
+        .problem-list {
+            list-style: none;
+        }
+
+        .problem-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            background: var(--off-white);
+            border-radius: var(--radius-lg);
+            border-left: 3px solid #EF4444;
+            transition: var(--transition);
+        }
+
+        .problem-item:hover {
+            background: var(--light-grey);
+            transform: translateX(8px);
+        }
+
+        .problem-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            color: #EF4444;
+        }
+
+        .problem-text {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .solution-box {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 48px 40px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .solution-box h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .solution-box p {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: #CBD5E1;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== HOW IT WORKS ========== */
+        .how-section {
+            background: var(--off-white);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 32px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--border) 50%, var(--accent) 100%);
+            z-index: 0;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--white) 0%, var(--off-white) 100%);
+            border: 3px solid var(--accent);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .step:hover .step-number {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: var(--white);
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+        }
+
+        .step h4 {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            font-size: 0.9375rem;
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        /* ========== FEATURED PROGRAMME ========== */
+        .featured-section {
+            background: var(--white);
+        }
+
+        .featured-card {
+            background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+            border: 2px solid var(--accent);
+            border-radius: var(--radius-xl);
+            padding: 56px;
+            margin-top: 48px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.15);
+        }
+
+        .featured-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--accent-light) 100%);
+        }
+
+        .featured-tag {
+            display: inline-block;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent);
+            background: var(--white);
+            padding: 6px 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            border: 1px solid var(--accent);
+        }
+
+        .featured-card h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .featured-description {
+            font-size: 1.0625rem;
+            color: var(--slate);
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .featured-visual {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            box-shadow: 0 16px 48px rgba(37, 99, 235, 0.25);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* ========== WHO WE SERVE ========== */
+        .serve-section {
+            background: linear-gradient(180deg, var(--off-white) 0%, var(--white) 100%);
+        }
+
+        .serve-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .serve-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 40px 32px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .serve-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.03) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .serve-card:hover::before {
+            opacity: 1;
+        }
+
+        .serve-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent);
+        }
+
+        .serve-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            filter: grayscale(0.3);
+            transition: var(--transition);
+        }
+
+        .serve-card:hover .serve-icon {
+            filter: grayscale(0);
+            transform: scale(1.1);
+        }
+
+        .serve-card h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .serve-card p {
+            font-size: 0.9375rem;
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        /* ========== CREDIBILITY SECTION ========== */
+        .credibility-section {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .credibility-quote {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.5rem;
+            line-height: 1.7;
+            font-weight: 500;
+            position: relative;
+            padding: 0 40px;
+        }
+
+        .credibility-quote::before {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-light) 0%, transparent 100%);
+            margin: 0 auto 32px;
+            border-radius: 2px;
+        }
+
+        /* ========== FINAL CTA ========== */
+        .final-cta {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .final-cta h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta p {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 36px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== PAGE HERO ========== */
+        .page-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 140px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.05) 100%);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.875rem;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb-link {
+            color: var(--accent-light);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .breadcrumb-link:hover {
+            color: var(--white);
+        }
+
+        .breadcrumb-separator {
+            color: #64748B;
+        }
+
+        .breadcrumb-current {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .page-subtitle {
+            font-size: 1.125rem;
+            color: #CBD5E1;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ========== PROGRAMMES PAGE ========== */
+        .programmes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 56px;
+        }
+
+        .programme-card {
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 44px 40px;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .programme-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .programme-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .programme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+
+        .programme-card.live {
+            background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
+            border-color: var(--accent);
+        }
+
+        .programme-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .programme-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .programme-card:hover .programme-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 100px;
+            letter-spacing: 0.5px;
+        }
+
+        .status-live {
+            background: var(--emerald);
+            color: var(--white);
+        }
+
+        .status-soon {
+            background: var(--light-grey);
+            color: var(--slate);
+        }
+
+        .programme-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .programme-description {
+            font-size: 1rem;
+            color: var(--slate);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .programme-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .meta-tag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            background: var(--off-white);
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: #0A1525;
+            color: #94A3B8;
+            padding: 80px 0 32px;
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 56px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .footer-tagline {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #64748B;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .footer-description {
+            font-size: 0.9375rem;
+            color: #64748B;
+            line-height: 1.7;
+            max-width: 320px;
+        }
+
+        .footer h4 {
+            color: var(--white);
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-link {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 0.9375rem;
+            transition: var(--transition-fast);
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .footer-link:hover {
+            color: var(--white);
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-copyright {
+            font-size: 0.875rem;
+            color: #64748B;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: #94A3B8;
+            font-size: 0.9375rem;
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .social-link:hover {
+            color: var(--white);
+        }
+
+        /* ========== MODAL ========== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 26, 44, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            transform: scale(0.9) translateY(20px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--off-white);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            background: var(--light-grey);
+            transform: rotate(90deg);
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .modal-programme-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal p {
+            color: var(--slate);
+            line-height: 1.7;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-input {
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition-fast);
+            background: var(--off-white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .modal-success {
+            text-align: center;
+            display: none;
+            padding: 24px 0;
+        }
+
+        .modal-success.active {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-success h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--emerald);
+            margin-bottom: 12px;
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .problem-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .hero-visual {
+                order: -1;
+                height: 350px;
+            }
+
+            .steps-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-container::before {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .programmes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 70px 0;
+            }
+
+            .section-heading {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 120px 0 70px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow-lg);
+                align-items: flex-start;
+                animation: slideInDown 0.3s ease;
+            }
+
+            .nav-links.mobile-open {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .dropdown-menu {
+                position: static;
+                transform: none;
+                box-shadow: none;
+                border: none;
+                padding: 12px 0 0 20px;
+                display: none;
+            }
+
+            .dropdown.open .dropdown-menu {
+                display: block;
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-cta-desktop {
+                display: none;
+            }
+
+            .serve-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .featured-card {
+                grid-template-columns: 1fr;
+                padding: 36px 28px;
+            }
+
+            .featured-visual {
+                width: 120px;
+                height: 120px;
+                font-size: 3rem;
+            }
+
+            .modal {
+                padding: 36px 28px;
+            }
+        }
+
+        /* ========== PAGE TRANSITIONS ========== */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ========== LOADING STATES ========== */
+        .loading {
+            position: relative;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            margin: -12px 0 0 -12px;
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ========== ACCESSIBILITY ========== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* ========== PRINT STYLES ========== */
+        @media print {
+            .header,
+            .footer,
+            .btn,
+            .modal-overlay {
+                display: none !important;
+            }
+        }
+
+        /* New style for price card and curriculum button */
+        .price-display {
+            background: #EFF6FF;
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            margin: 30px 0 24px 0;
+            border-left: 5px solid var(--accent);
+            display: inline-block;
+            width: 100%;
+        }
+        .price-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .price-note {
+            font-size: 0.9rem;
+            color: var(--slate);
+            margin-top: 6px;
+        }
+        .btn-curriculum {
+            border-color: var(--emerald);
+            color: var(--emerald);
+        }
+        .btn-curriculum:hover {
+            background: var(--emerald);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#" class="logo" data-page="home">
+                <span class="logo-icon">FO</span>
+                <span>FinanceOps Academy</span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    
+                    <li class="dropdown" id="programmesDropdown">
+                        <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                            Programmes
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li class="dropdown-item">
+                                <button class="dropdown-link" data-page="tax-programme">
+                                    Tax Operations
+                                    <span class="badge badge-live">Live</span>
+                                </button>
+                            </li>
+                            <li class="dropdown-item">
+                                <button class="dropdown-link" data-page="coming-soon" data-programme="accounting">
+                                    Accounting Operations
+                                    <span class="badge badge-soon">Soon</span>
+                                </button>
+                            </li>
+                            <li class="dropdown-item">
+                                <button class="dropdown-link" data-page="coming-soon" data-programme="payroll">
+                                    Payroll & HR Compliance
+                                    <span class="badge badge-soon">Soon</span>
+                                </button>
+                            </li>
+                            <li class="dropdown-item">
+                                <button class="dropdown-link" data-page="coming-soon" data-programme="audit">
+                                    Audit & Controls
+                                    <span class="badge badge-soon">Soon</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    
+                    <li class="nav-cta-mobile">
+                        <button class="btn btn-primary" data-page="programmes">
+                            View Programmes
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+        
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main id="mainContent">
+        
+        <!-- ========== HOME PAGE ========== -->
+        <div class="page active" id="page-home">
+            
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-container">
+                        <div class="hero-content">
+                            <span class="brand-tag">Practical Finance Education</span>
+                            <h1>Master Finance Operations Through Real-World Practice</h1>
+                            <p class="hero-description">
+                                Professional training platform teaching finance operations through real workflows, templates, and job-ready deliverables. Build skills employers actually need.
+                            </p>
+                            <div class="hero-ctas">
+                                <button class="btn btn-white btn-lg" data-page="programmes">
+                                    View Programmes
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                        <polyline points="12 5 19 12 12 19"/>
+                                    </svg>
+                                </button>
+                                <!-- UPDATED: This button now directly opens the PDF curriculum file -->
+                                <button class="btn btn-outline-white btn-lg" id="heroCurriculumBtn">
+                                    View Curriculum
+                                </button>
+                            </div>
+                            <div class="hero-features">
+                                <div class="hero-feature">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                    </svg>
+                                    <span>Portfolio-Based Learning</span>
+                                </div>
+                                <div class="hero-feature">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                    </svg>
+                                    <span>Self-Paced Access</span>
+                                </div>
+                                <div class="hero-feature">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                    </svg>
+                                    <span>Real Templates & Tools</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="hero-visual">
+                            <div class="workflow-graphic">
+                                <div class="workflow-node node-1">
+                                    <div class="node-label">Input</div>
+                                    <div class="node-value">Raw Data</div>
+                                </div>
+                                <div class="workflow-node node-2">
+                                    <div class="node-label">Process</div>
+                                    <div class="node-value">Workflows</div>
+                                </div>
+                                <div class="workflow-node node-3">
+                                    <div class="node-label">Verify</div>
+                                    <div class="node-value">Controls</div>
+                                </div>
+                                <div class="workflow-node node-4">
+                                    <div class="node-label">Output</div>
+                                    <div class="node-value">Deliverables</div>
+                                </div>
+                                
+                                <div class="workflow-connector connector-1"></div>
+                                <div class="workflow-connector connector-2"></div>
+                                <div class="workflow-connector connector-3"></div>
+                                
+                                <div class="pulse-dot dot-1"></div>
+                                <div class="pulse-dot dot-2"></div>
+                                <div class="pulse-dot dot-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Training Tracks Section -->
+            <section class="section training-section">
+                <div class="container">
+                    <span class="section-label">Training Tracks</span>
+                    <h2 class="section-heading">What We Teach</h2>
+                    <p class="section-subheading">Professional programmes covering the core functions of finance operations.</p>
+                    
+                    <div class="training-grid">
+                        <div class="training-card featured fade-in-section" data-page="tax-programme">
+                            <span class="badge badge-live">● Live Now</span>
+                            <div class="card-icon icon-tax">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                    <line x1="8" y1="21" x2="16" y2="21"/>
+                                    <line x1="12" y1="17" x2="12" y2="21"/>
+                                </svg>
+                            </div>
+                            <h3>Tax Operations</h3>
+                            <p>Master payroll taxes, VAT, WHT, CIT computations, and tax audit readiness for Nigerian businesses.</p>
+                            <span class="card-link">
+                                Explore Programme
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="training-card fade-in-section" data-page="coming-soon" data-programme="accounting">
+                            <span class="badge badge-soon">Coming Soon</span>
+                            <div class="card-icon icon-accounting">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="7" width="20" height="13" rx="2"/>
+                                    <line x1="8" y1="3" x2="8" y2="7"/>
+                                    <line x1="16" y1="3" x2="16" y2="7"/>
+                                </svg>
+                            </div>
+                            <h3>Accounting Operations</h3>
+                            <p>Month-end close, reconciliations, journal entries, and financial reporting workflows.</p>
+                            <span class="card-link">
+                                Join Waitlist
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="training-card fade-in-section" data-page="coming-soon" data-programme="payroll">
+                            <span class="badge badge-soon">Coming Soon</span>
+                            <div class="card-icon icon-payroll">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="6" x2="12" y2="12"/>
+                                    <line x1="12" y1="12" x2="16" y2="14"/>
+                                </svg>
+                            </div>
+                            <h3>Payroll & HR Compliance</h3>
+                            <p>PAYE calculations, pension remittances, statutory filings, and payroll controls.</p>
+                            <span class="card-link">
+                                Join Waitlist
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="training-card fade-in-section" data-page="coming-soon" data-programme="audit">
+                            <span class="badge badge-soon">Coming Soon</span>
+                            <div class="card-icon icon-audit">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 11l3 3L22 4"/>
+                                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                                </svg>
+                            </div>
+                            <h3>Audit & Controls</h3>
+                            <p>Documentation standards, control frameworks, and audit readiness preparation.</p>
+                            <span class="card-link">
+                                Join Waitlist
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Problem Section -->
+            <section class="section problem-section">
+                <div class="container">
+                    <span class="section-label">The Challenge</span>
+                    <h2 class="section-heading">Why Traditional Training Falls Short</h2>
+                    
+                    <div class="problem-grid">
+                        <ul class="problem-list">
+                            <li class="problem-item fade-in-section">
+                                <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg>
+                                <span class="problem-text">Focuses on theory instead of execution</span>
+                            </li>
+                            <li class="problem-item fade-in-section">
+                                <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg>
+                                <span class="problem-text">No exposure to real templates and tools</span>
+                            </li>
+                            <li class="problem-item fade-in-section">
+                                <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg>
+                                <span class="problem-text">Lacks practical workflow understanding</span>
+                            </li>
+                            <li class="problem-item fade-in-section">
+                                <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg>
+                                <span class="problem-text">No portfolio to demonstrate skills</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="solution-box fade-in-section">
+                            <h3>Our Approach</h3>
+                            <p>
+                                FinanceOps Academy teaches finance professionals how to DO the work—not just understand the concepts. 
+                                You'll graduate with a portfolio of completed tasks, real templates, and job-ready skills.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="section how-section">
+                <div class="container">
+                    <span class="section-label">Learning Model</span>
+                    <h2 class="section-heading">How It Works</h2>
+                    <p class="section-subheading">A structured, portfolio-based approach to building real finance skills.</p>
+                    
+                    <div class="steps-container">
+                        <div class="step fade-in-section">
+                            <div class="step-number">1</div>
+                            <h4>Choose Your Track</h4>
+                            <p>Select from tax, accounting, payroll, or audit operations.</p>
+                        </div>
+                        <div class="step fade-in-section">
+                            <div class="step-number">2</div>
+                            <h4>Learn Through Practice</h4>
+                            <p>Follow bite-sized lessons built around actual finance tasks.</p>
+                        </div>
+                        <div class="step fade-in-section">
+                            <div class="step-number">3</div>
+                            <h4>Use Real Templates</h4>
+                            <p>Work with the same tools finance teams use every day.</p>
+                        </div>
+                        <div class="step fade-in-section">
+                            <div class="step-number">4</div>
+                            <h4>Build Your Portfolio</h4>
+                            <p>Graduate with proof of execution, not just certificates.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Programme -->
+            <section class="section featured-section">
+                <div class="container">
+                    <span class="section-label">Launch Programme</span>
+                    <h2 class="section-heading">Now Enrolling</h2>
+                    
+                    <div class="featured-card fade-in-section">
+                        <div>
+                            <span class="featured-tag">● Live Programme</span>
+                            <h3>FinanceOps Nano-Degree in Practical Tax Operations</h3>
+                            <p class="featured-description">
+                                Our flagship programme covering the full spectrum of tax compliance for Nigerian businesses—payroll taxes, VAT, WHT, CIT computations, CGT basics, and tax audit readiness.
+                            </p>
+                            <button class="btn btn-primary btn-lg" data-page="tax-programme">
+                                View Programme Details
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="featured-visual">📊</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Who We Serve -->
+            <section class="section serve-section">
+                <div class="container">
+                    <span class="section-label">Our Audience</span>
+                    <h2 class="section-heading">Who We Serve</h2>
+                    <p class="section-subheading">Built for anyone serious about mastering finance operations.</p>
+                    
+                    <div class="serve-grid">
+                        <div class="serve-card fade-in-section">
+                            <div class="serve-icon">🎓</div>
+                            <h4>Students & Graduates</h4>
+                            <p>Build job-ready skills before entering the workforce.</p>
+                        </div>
+                        <div class="serve-card fade-in-section">
+                            <div class="serve-icon">💼</div>
+                            <h4>Early-Career Professionals</h4>
+                            <p>Close the gap between academic knowledge and workplace demands.</p>
+                        </div>
+                        <div class="serve-card fade-in-section">
+                            <div class="serve-icon">🏢</div>
+                            <h4>Corporate Teams</h4>
+                            <p>Standardize training across your finance operations team.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Credibility Statement -->
+            <section class="credibility-section">
+                <div class="container">
+                    <div class="credibility-quote fade-in-section">
+                        "FinanceOps Academy bridges the gap between academic knowledge and real finance execution. Our programmes are built around actual workflows—not exam syllabi."
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final CTA -->
+            <section class="final-cta">
+                <div class="container">
+                    <h2 class="fade-in-section">Ready to Build Real Finance Skills?</h2>
+                    <p class="fade-in-section">Start learning through practice, not theory.</p>
+                    <div class="cta-buttons fade-in-section">
+                        <button class="btn btn-white btn-lg" data-page="programmes">
+                            View All Programmes
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </button>
+                        <button class="btn btn-outline-white btn-lg" data-page="tax-programme">
+                            Explore Tax Programme
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ========== PROGRAMMES PAGE ========== -->
+        <div class="page" id="page-programmes">
+            <section class="page-hero">
+                <div class="container">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <button class="breadcrumb-link" data-page="home">Home</button>
+                        <span class="breadcrumb-separator">›</span>
+                        <span class="breadcrumb-current">Programmes</span>
+                    </nav>
+                    <h1>Our Training Programmes</h1>
+                    <p class="page-subtitle">
+                        Professional training built around real finance workflows. One programme is live—three more launching soon.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" style="background: var(--white);">
+                <div class="container">
+                    <div class="programmes-grid">
+                        
+                        <!-- Tax Programme -->
+                        <div class="programme-card live fade-in-section" data-page="tax-programme">
+                            <div class="programme-header">
+                                <div class="programme-icon icon-tax">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                        <line x1="8" y1="21" x2="16" y2="21"/>
+                                        <line x1="12" y1="17" x2="12" y2="21"/>
+                                    </svg>
+                                </div>
+                                <span class="status-badge status-live">● Live</span>
+                            </div>
+                            <h3>Tax Operations</h3>
+                            <p class="programme-description">
+                                Master the full lifecycle of tax compliance for Nigerian businesses—payroll taxes, VAT, WHT, CIT computations, CGT basics, and tax audit readiness.
+                            </p>
+                            <div class="programme-meta">
+                                <span class="meta-tag">📅 Self-paced</span>
+                                <span class="meta-tag">📄 Portfolio-based</span>
+                                <span class="meta-tag">🇳🇬 Nigeria</span>
+                            </div>
+                            <button class="btn btn-primary" data-page="tax-programme">
+                                View Programme
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Accounting Programme -->
+                        <div class="programme-card fade-in-section" data-page="coming-soon" data-programme="accounting">
+                            <div class="programme-header">
+                                <div class="programme-icon icon-accounting">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="7" width="20" height="13" rx="2"/>
+                                        <line x1="8" y1="3" x2="8" y2="7"/>
+                                        <line x1="16" y1="3" x2="16" y2="7"/>
+                                    </svg>
+                                </div>
+                                <span class="status-badge status-soon">Coming Q4 2026</span>
+                            </div>
+                            <h3>Accounting Operations</h3>
+                            <p class="programme-description">
+                                Learn the operational side of accounting—month-end close, reconciliations, journal entries, variance analysis, and management reporting workflows.
+                            </p>
+                            <div class="programme-meta">
+                                <span class="meta-tag">📅 Planned: Q4 2026</span>
+                                <span class="meta-tag">📄 Portfolio-based</span>
+                            </div>
+                            <button class="btn btn-outline" onclick="openWaitlist('Accounting Operations')">
+                                Join Waitlist
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="8.5" cy="7" r="4"/>
+                                    <line x1="20" y1="8" x2="20" y2="14"/>
+                                    <line x1="23" y1="11" x2="17" y2="11"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Payroll Programme -->
+                        <div class="programme-card fade-in-section" data-page="coming-soon" data-programme="payroll">
+                            <div class="programme-header">
+                                <div class="programme-icon icon-payroll">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="12" y1="6" x2="12" y2="12"/>
+                                        <line x1="12" y1="12" x2="16" y2="14"/>
+                                    </svg>
+                                </div>
+                                <span class="status-badge status-soon">Coming Q1 2027</span>
+                            </div>
+                            <h3>Payroll & HR Compliance</h3>
+                            <p class="programme-description">
+                                End-to-end payroll operations—PAYE calculations, pension remittances, statutory filings (ITF, NSITF, NHF), and building controls around payroll.
+                            </p>
+                            <div class="programme-meta">
+                                <span class="meta-tag">📅 Planned: Q1 2027</span>
+                                <span class="meta-tag">📄 Portfolio-based</span>
+                            </div>
+                            <button class="btn btn-outline" onclick="openWaitlist('Payroll & HR Compliance')">
+                                Join Waitlist
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="8.5" cy="7" r="4"/>
+                                    <line x1="20" y1="8" x2="20" y2="14"/>
+                                    <line x1="23" y1="11" x2="17" y2="11"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Audit Programme -->
+                        <div class="programme-card fade-in-section" data-page="coming-soon" data-programme="audit">
+                            <div class="programme-header">
+                                <div class="programme-icon icon-audit">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 11l3 3L22 4"/>
+                                        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                                    </svg>
+                                </div>
+                                <span class="status-badge status-soon">Coming Q2 2027</span>
+                            </div>
+                            <h3>Audit Readiness & Controls</h3>
+                            <p class="programme-description">
+                                Prepare for internal and external audits with confidence—documentation standards, control frameworks, review procedures, and audit readiness.
+                            </p>
+                            <div class="programme-meta">
+                                <span class="meta-tag">📅 Planned: Q2 2027</span>
+                                <span class="meta-tag">📄 Portfolio-based</span>
+                            </div>
+                            <button class="btn btn-outline" onclick="openWaitlist('Audit Readiness & Controls')">
+                                Join Waitlist
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="8.5" cy="7" r="4"/>
+                                    <line x1="20" y1="8" x2="20" y2="14"/>
+                                    <line x1="23" y1="11" x2="17" y2="11"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========== TAX PROGRAMME PAGE (UPDATED: PRICE + CURRICULUM BUTTON REDIRECTS TO PDF) ========== -->
+        <div class="page" id="page-tax-programme">
+            <section class="page-hero">
+                <div class="container">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <button class="breadcrumb-link" data-page="programmes">Programmes</button>
+                        <span class="breadcrumb-separator">›</span>
+                        <span class="breadcrumb-current">Tax Operations</span>
+                    </nav>
+                    <h1>Tax Operations Nano-Degree</h1>
+                    <p class="page-subtitle">
+                        Comprehensive, execution-based training covering the full spectrum of tax compliance for Nigerian businesses.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" style="background: var(--white);">
+                <div class="container">
+                    <div class="problem-grid" style="gap: 80px;">
+                        <div>
+                            <h2 class="section-heading" style="margin-bottom: 24px;">What You'll Master</h2>
+                            <ul class="problem-list">
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--emerald);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--emerald);">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <span class="problem-text">Payroll Tax Compliance (PAYE, Pensions, NSITF, ITF, NHF)</span>
+                                </li>
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--emerald);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--emerald);">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <span class="problem-text">Value Added Tax (VAT)—computations, returns, compliance</span>
+                                </li>
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--emerald);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--emerald);">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <span class="problem-text">Withholding Tax (WHT)—rates, deductions, credit management</span>
+                                </li>
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--emerald);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--emerald);">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <span class="problem-text">Company Income Tax (CIT)—computations & capital allowances</span>
+                                </li>
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--emerald);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--emerald);">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <span class="problem-text">Capital Gains Tax (CGT)—basics and computations</span>
+                                </li>
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--emerald);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--emerald);">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <span class="problem-text">Tax Audit Readiness—documentation, schedules, controls</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h2 class="section-heading" style="margin-bottom: 24px;">How You'll Learn</h2>
+                            <ul class="problem-list">
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--accent);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent);">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                    <span class="problem-text">Short, practical video lessons (10–20 minutes each)</span>
+                                </li>
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--accent);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent);">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                    </svg>
+                                    <span class="problem-text">Real tax templates and working papers</span>
+                                </li>
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--accent);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent);">
+                                        <rect x="3" y="3" width="7" height="7"/>
+                                        <rect x="14" y="3" width="7" height="7"/>
+                                        <rect x="14" y="14" width="7" height="7"/>
+                                        <rect x="3" y="14" width="7" height="7"/>
+                                    </svg>
+                                    <span class="problem-text">Hands-on workflow exercises</span>
+                                </li>
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--accent);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent);">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                    <span class="problem-text">Build a professional tax portfolio</span>
+                                </li>
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--accent);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent);">
+                                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                                    </svg>
+                                    <span class="problem-text">Self-assessment quizzes per module</span>
+                                </li>
+                                <li class="problem-item fade-in-section" style="border-left-color: var(--accent);">
+                                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent);">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                        <line x1="16" y1="13" x2="8" y2="13"/>
+                                        <line x1="16" y1="17" x2="8" y2="17"/>
+                                        <polyline points="10 9 9 9 8 9"/>
+                                    </svg>
+                                    <span class="problem-text">Certificate of completion</span>
+                                </li>
+                            </ul>
+                            
+                            <!-- PRICE DISPLAY -->
+                            <div class="price-display fade-in-section">
+                                <span class="price-amount">₦149,999</span> 
+                                <span style="font-size: 1rem;">(one-time payment, lifetime access)</span>
+                                <div class="price-note">Early bird includes all future updates, templates & community access.</div>
+                            </div>
+
+                            <!-- BUTTON GROUP (Enrol, Ask, View Curriculum - now redirects to PDF) -->
+                            <div style="margin-top: 20px; display: flex; gap: 16px; flex-wrap: wrap;">
+                                <button class="btn btn-primary btn-lg" onclick="enrollNow()">
+                                    Enrol Now
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                        <polyline points="12 5 19 12 12 19"/>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-outline btn-lg" data-page="contact">
+                                    Ask a Question
+                                </button>
+                                <button class="btn btn-outline btn-lg btn-curriculum" id="viewCurriculumBtn">
+                                    📄 View Curriculum & Download
+                                </button>
+                            </div>
+                            <!-- Note: Replace the PDF URL below with your actual curriculum PDF path -->
+                            <p class="price-note" style="margin-top: 16px;">* Clicking "View Curriculum & Download" will open the official programme curriculum PDF.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========== ABOUT PAGE ========== -->
+        <div class="page" id="page-about">
+            <section class="page-hero">
+                <div class="container">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <button class="breadcrumb-link" data-page="home">Home</button>
+                        <span class="breadcrumb-separator">›</span>
+                        <span class="breadcrumb-current">About</span>
+                    </nav>
+                    <h1>About FinanceOps Academy</h1>
+                    <p class="page-subtitle">
+                        Bridging the gap between academic knowledge and real finance execution.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" style="background: var(--white);">
+                <div class="container" style="max-width: 800px;">
+                    <div class="fade-in-section">
+                        <span class="brand-tag" style="background: var(--off-white); color: var(--accent); margin-bottom: 32px;">
+                            Practical Finance Education
+                        </span>
+                        
+                        <h2 class="section-heading" style="margin-top: 48px;">Our Mission</h2>
+                        <p style="font-size: 1.0625rem; line-height: 1.8; color: var(--slate); margin-bottom: 32px;">
+                            FinanceOps Academy exists to close the persistent skills gap between what is taught in traditional finance education and what actually happens in the workplace. We build training programmes around real workflows, templates, and job-ready deliverables—not exam syllabi.
+                        </p>
+
+                        <h2 class="section-heading" style="margin-top: 48px;">What "FinanceOps" Means</h2>
+                        <p style="font-size: 1.0625rem; line-height: 1.8; color: var(--slate); margin-bottom: 16px;">
+                            FinanceOps stands for <strong>Finance Operations</strong>—the day-to-day execution of finance, accounting, tax, payroll, and compliance tasks. It's the work that keeps organisations running: processing transactions, filing returns, closing books, preparing for audits.
+                        </p>
+                        <p style="font-size: 1.0625rem; line-height: 1.8; color: var(--slate); margin-bottom: 32px;">
+                            Theory matters, but execution builds careers. Our programmes focus on <strong>doing the work</strong>. Every learner leaves with a professional portfolio of completed tasks—proof they can perform on day one.
+                        </p>
+
+                        <h2 class="section-heading" style="margin-top: 48px;">Who We're For</h2>
+                        <p style="font-size: 1.0625rem; line-height: 1.8; color: var(--slate); margin-bottom: 32px;">
+                            We serve three core audiences: <strong>students and graduates</strong> seeking job-ready skills, <strong>early-career professionals</strong> closing the gap between academics and workplace demands, and <strong>corporate finance teams</strong> looking to standardize training across their operations.
+                        </p>
+
+                        <div style="background: var(--off-white); border-radius: var(--radius-lg); padding: 32px; margin-top: 48px; border: 1px solid var(--border);">
+                            <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: 16px;">Legal Identity</h3>
+                            <p style="font-size: 1rem; line-height: 1.7; color: var(--slate);">
+                                FinanceOps Academy Ltd is a professional education company registered to provide practical finance, accounting, and compliance training. Our programmes are built by practitioners, for practitioners.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========== CONTACT PAGE ========== -->
+        <div class="page" id="page-contact">
+            <section class="page-hero">
+                <div class="container">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <button class="breadcrumb-link" data-page="home">Home</button>
+                        <span class="breadcrumb-separator">›</span>
+                        <span class="breadcrumb-current">Contact</span>
+                    </nav>
+                    <h1>Get In Touch</h1>
+                    <p class="page-subtitle">
+                        Questions about our programmes? We'd love to hear from you.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" style="background: var(--white);">
+                <div class="container" style="max-width: 600px;">
+                    <form class="modal-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <input type="text" class="form-input" placeholder="Full Name" required>
+                        <input type="email" class="form-input" placeholder="Email Address" required>
+                        <input type="text" class="form-input" placeholder="Subject">
+                        <textarea class="form-input" placeholder="Your message..." required style="min-height: 150px; resize: vertical;"></textarea>
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                            Send Message
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========== COMING SOON PAGE ========== -->
+        <div class="page" id="page-coming-soon">
+            <section class="page-hero">
+                <div class="container">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <button class="breadcrumb-link" data-page="programmes">Programmes</button>
+                        <span class="breadcrumb-separator">›</span>
+                        <span class="breadcrumb-current" id="comingSoonBreadcrumb">Coming Soon</span>
+                    </nav>
+                    <h1 id="comingSoonTitle">Programme Coming Soon</h1>
+                    <p class="page-subtitle" id="comingSoonSubtitle">
+                        This programme is currently in development.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" style="background: var(--white); text-align: center;">
+                <div class="container" style="max-width: 600px;">
+                    <div style="font-size: 5rem; margin-bottom: 24px;">🚧</div>
+                    <h2 class="section-heading" id="comingSoonHeading" style="margin-bottom: 20px;">Programme In Development</h2>
+                    <p class="section-subheading" style="margin: 0 auto 36px;">
+                        We're building something great. Join the waitlist to be the first to know when it launches.
+                    </p>
+                    <button class="btn btn-primary btn-lg" id="comingSoonWaitlistBtn">
+                        Join the Waitlist
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                            <line x1="20" y1="8" x2="20" y2="14"/>
+                            <line x1="23" y1="11" x2="17" y2="11"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ========== WAITLIST MODAL ========== -->
+    <div class="modal-overlay" id="waitlistModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeWaitlist()" aria-label="Close modal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            
+            <div id="modalFormContent">
+                <div class="modal-icon">📋</div>
+                <h3>Join the Waitlist</h3>
+                <p class="modal-programme-name" id="modalProgrammeName">Programme Name</p>
+                <p>Be the first to know when this programme launches. No spam—just a single notification.</p>
+                
+                <form class="modal-form" id="waitlistForm" onsubmit="submitWaitlist(event)">
+                    <input type="text" class="form-input" placeholder="Full Name" required id="waitlistName">
+                    <input type="email" class="form-input" placeholder="Email Address" required id="waitlistEmail">
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        Join Waitlist
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                            <line x1="20" y1="8" x2="20" y2="14"/>
+                            <line x1="23" y1="11" x2="17" y2="11"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="modal-success" id="modalSuccess">
+                <div class="success-icon">✅</div>
+                <h4>You're on the list!</h4>
+                <p>We'll notify you when <strong id="successProgrammeName">this programme</strong> goes live.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo" data-page="home">
+                        <span class="logo-icon">FO</span>
+                        <span>FinanceOps Academy</span>
+                    </a>
+                    <p class="footer-tagline">Practical Finance Education</p>
+                    <p class="footer-description">
+                        Professional training platform focused on practical finance, accounting, tax, and compliance skills through real workflows and job-ready deliverables.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Programmes</h4>
+                    <ul class="footer-links">
+                        <li><button class="footer-link" data-page="tax-programme">Tax Operations</button></li>
+                        <li><button class="footer-link" data-page="coming-soon" data-programme="accounting">Accounting Operations</button></li>
+                        <li><button class="footer-link" data-page="coming-soon" data-programme="payroll">Payroll & HR</button></li>
+                        <li><button class="footer-link" data-page="coming-soon" data-programme="audit">Audit & Controls</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><button class="footer-link" data-page="about">About</button></li>
+                        <li><button class="footer-link" data-page="contact">Contact</button></li>
+                        <li><button class="footer-link" data-page="programmes">All Programmes</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-link">LinkedIn</a></li>
+                        <li><a href="mailto:hello@financeops.academy" class="footer-link">hello@financeops.academy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 FinanceOps Academy Ltd. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link">LinkedIn →</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== CONFIGURATION ==========
+        const PAGES = {
+            'home': 'page-home',
+            'programmes': 'page-programmes',
+            'tax-programme': 'page-tax-programme',
+            'about': 'page-about',
+            'contact': 'page-contact',
+            'coming-soon': 'page-coming-soon'
+        };
+
+        const PROGRAMME_NAMES = {
+            'accounting': 'Accounting Operations',
+            'payroll': 'Payroll & HR Compliance',
+            'audit': 'Audit Readiness & Controls'
+        };
+
+        let currentPage = 'home';
+        let currentProgramme = null;
+
+        // ========== NAVIGATION ==========
+        function navigateTo(pageName, programme = null) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            const pageId = PAGES[pageName];
+            const targetPage = document.getElementById(pageId);
+            
+            if (targetPage) {
+                targetPage.classList.add('active');
+                currentPage = pageName;
+                currentProgramme = programme;
+
+                if (pageName === 'coming-soon' && programme) {
+                    updateComingSoonPage(programme);
+                }
+
+                updateNavigation(pageName);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                closeMobileMenu();
+                observeFadeElements();
+            }
+        }
+
+        function updateComingSoonPage(programme) {
+            const programmeName = PROGRAMME_NAMES[programme] || 'This Programme';
+            document.getElementById('comingSoonBreadcrumb').textContent = programmeName;
+            document.getElementById('comingSoonTitle').textContent = programmeName;
+            document.getElementById('comingSoonSubtitle').textContent = 'This programme is currently in development.';
+            document.getElementById('comingSoonHeading').textContent = programmeName;
+            const btn = document.getElementById('comingSoonWaitlistBtn');
+            btn.onclick = () => openWaitlist(programmeName);
+        }
+
+        function updateNavigation(pageName) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageName) link.classList.add('active');
+            });
+            const dropdownToggle = document.querySelector('.dropdown-toggle');
+            if (['programmes', 'tax-programme', 'coming-soon'].includes(pageName)) {
+                dropdownToggle.classList.add('active');
+            } else {
+                dropdownToggle.classList.remove('active');
+            }
+            document.querySelectorAll('.dropdown-link').forEach(link => {
+                link.classList.remove('active-dropdown');
+                if (link.dataset.page === pageName) {
+                    if (pageName === 'coming-soon') {
+                        if (link.dataset.programme === currentProgramme) link.classList.add('active-dropdown');
+                    } else {
+                        link.classList.add('active-dropdown');
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            const target = e.target.closest('[data-page]');
+            if (target) {
+                e.preventDefault();
+                navigateTo(target.dataset.page, target.dataset.programme);
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('mobile-open'));
+        function closeMobileMenu() { navLinks.classList.remove('mobile-open'); document.getElementById('programmesDropdown').classList.remove('open'); }
+
+        const dropdown = document.getElementById('programmesDropdown');
+        const dropdownToggle = dropdown.querySelector('.dropdown-toggle');
+        dropdownToggle.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); dropdown.classList.toggle('open'); });
+        document.addEventListener('click', (e) => { if (!dropdown.contains(e.target)) dropdown.classList.remove('open'); });
+
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => { if (window.scrollY > 20) header.classList.add('scrolled'); else header.classList.remove('scrolled'); });
+
+        // Waitlist & Contact handlers
+        function openWaitlist(programmeName) {
+            const modal = document.getElementById('waitlistModal');
+            document.getElementById('modalProgrammeName').textContent = programmeName;
+            document.getElementById('successProgrammeName').textContent = programmeName;
+            document.getElementById('modalFormContent').style.display = 'block';
+            document.getElementById('modalSuccess').classList.remove('active');
+            document.getElementById('waitlistForm').reset();
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => document.getElementById('waitlistName').focus(), 300);
+        }
+        function closeWaitlist() { document.getElementById('waitlistModal').classList.remove('active'); document.body.style.overflow = ''; }
+        function submitWaitlist(event) { event.preventDefault(); const name = document.getElementById('waitlistName').value; const email = document.getElementById('waitlistEmail').value; const programme = document.getElementById('modalProgrammeName').textContent; console.log('Waitlist:', {name, email, programme}); document.getElementById('modalFormContent').style.display = 'none'; document.getElementById('modalSuccess').classList.add('active'); setTimeout(closeWaitlist, 3000); }
+        function handleContactSubmit(event) { event.preventDefault(); alert('Message sent! We\'ll get back to you soon.'); event.target.reset(); }
+        document.getElementById('waitlistModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeWaitlist(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('waitlistModal').classList.contains('active')) closeWaitlist(); });
+
+        // Enrol now helper
+        window.enrollNow = () => { alert("Enrollment will open soon. Join the waitlist to get notified."); openWaitlist('Tax Operations Nano-Degree'); };
+
+        // ========== CURRICULUM BUTTON: REDIRECT TO PDF FILE ==========
+        // IMPORTANT: Replace the URL below with the actual path to your curriculum PDF file.
+        // Example: './assets/curriculum/tax-nano-degree-curriculum.pdf' or a full URL.
+        function viewCurriculumPDF() {
+            // --- UPDATE THIS PATH TO YOUR ACTUAL PDF FILE LOCATION ---
+            const pdfUrl = 'financeops.pdf';  // <-- CHANGE THIS
+            // For testing, you can use a sample PDF: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
+            window.open(pdfUrl, '_blank');
+        }
+
+        // Attach the PDF redirect to both curriculum buttons (hero and tax page)
+        const heroCurriculumBtn = document.getElementById('heroCurriculumBtn');
+        const taxPageCurriculumBtn = document.getElementById('viewCurriculumBtn');
+        if (heroCurriculumBtn) heroCurriculumBtn.addEventListener('click', viewCurriculumPDF);
+        if (taxPageCurriculumBtn) taxPageCurriculumBtn.addEventListener('click', viewCurriculumPDF);
+
+        // Scroll animations
+        function observeFadeElements() {
+            const elements = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            elements.forEach(el => { if (!el.classList.contains('visible')) observer.observe(el); });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            observeFadeElements();
+            updateNavigation('home');
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) { e.preventDefault(); const target = document.querySelector(this.getAttribute('href')); if (target) target.scrollIntoView({ behavior: 'smooth' }); });
+            });
+        });
+    </script>
+
+</body>
+</html>
